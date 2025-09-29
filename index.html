@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuímicoLetra - Jogo de Elementos Químicos</title>
+    <meta name="description" content="Jogo educativo de adivinhação de elementos químicos da tabela periódica. Descubra o elemento do dia!">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <!-- Menu de Seleção de Modo -->
+        <div id="menu-screen" class="screen">
+            <header class="game-header">
+                <h1 class="game-title">QuímicoLetra</h1>
+                <p class="game-subtitle">Adivinhe o elemento químico!</p>
+            </header>
+
+            <div class="mode-grid">
+                <div class="mode-card">
+                    <h2>🎯 Modo Normal</h2>
+                    <p class="mode-description">Letras corretas ficam verdes, letras que existem mas em posição errada ficam amarelas</p>
+                    <div class="mode-buttons">
+                        <button class="btn btn-primary" onclick="startGame('normal', 'daily')">📅 Palavra do Dia</button>
+                        <button class="btn btn-secondary" onclick="startGame('normal', 'unlimited')">🎲 Jogo Ilimitado</button>
+                    </div>
+                </div>
+
+                <div class="mode-card">
+                    <h2>💀 Modo Hardcore</h2>
+                    <p class="mode-description">Apenas letras na posição correta ficam verdes. Sem dicas de letras amarelas!</p>
+                    <div class="mode-buttons">
+                        <button class="btn btn-primary" onclick="startGame('hardcore', 'daily')">📅 Palavra do Dia</button>
+                        <button class="btn btn-secondary" onclick="startGame('hardcore', 'unlimited')">🎲 Jogo Ilimitado</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-info">
+                <h1 class="game-title">QuímicoLetra</h1>
+                <div class="badges">
+                    <span class="badge" id="mode-badge"></span>
+                    <span class="badge" id="type-badge"></span>
+                </div>
+            </div>
+
+            <div class="game-hint">
+                <p>💡 <strong>Dica:</strong> <span id="hint-text"></span></p>
+            </div>
+
+            <div id="game-board" class="game-board"></div>
+
+            <div id="keyboard" class="keyboard"></div>
+
+            <div id="game-result" class="game-result hidden">
+                <div class="result-content">
+                    <h2 id="result-title"></h2>
+                    <p id="result-message"></p>
+                    <div id="element-info" class="element-info"></div>
+                    <div class="result-buttons">
+                        <button class="btn btn-primary" onclick="playAgain()">Jogar Novamente</button>
+                        <button class="btn btn-secondary" onclick="backToMenu()">Voltar ao Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
